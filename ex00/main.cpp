@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.cpp                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jopedro- <jopedro-@student.42porto.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/14 12:30:14 by jopedro-          #+#    #+#             */
+/*   Updated: 2026/01/14 12:30:16 by jopedro-         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "inc/Animal.hpp"
 #include "inc/Cat.hpp"
 #include "inc/Dog.hpp"
@@ -5,7 +17,7 @@
 #include <iostream>
 
 static void subjectTests() {
-	std::cout << "SUBJECT TESTS" << std::endl << std::endl << std::endl;
+    std::cout << "\n=== Subject Tests ===" << std::endl;
     const Animal* meta = new Animal();
     const Animal* dog = new Dog();
     const Animal* cat = new Cat();
@@ -23,7 +35,7 @@ static void subjectTests() {
 }
 
 static void wrongTests() {
-	std::cout << std::endl << std::endl << std::endl << "WRONG TESTS" << std::endl << std::endl << std::endl;
+    std::cout << "\n=== Wrong Tests ===" << std::endl;
     const WrongAnimal* meta = new WrongAnimal();
     const WrongAnimal* wCat = new WrongCat();
 
@@ -36,7 +48,7 @@ static void wrongTests() {
 }
 
 static void copyTests() {
-	std::cout << std::endl << std::endl << std::endl << "COPY TESTS" << std::endl << std::endl << std::endl;
+    std::cout << "\n=== Copy Tests ===" << std::endl;
     Dog a;
     Dog b(a);
     Dog c;
