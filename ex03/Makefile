@@ -1,0 +1,95 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: jopedro- <jopedro-@student.42porto.com>    +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2026/01/14 12:33:04 by jopedro-          #+#    #+#              #
+#    Updated: 2026/01/14 12:34:04 by jopedro-         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+#==============================================================================#
+#                                     names                                    #
+#==============================================================================#
+name = Materia
+
+_success 		= [$(grn)success$(d)]
+_info 			= [$(blu)info$(d)]
+_norm 			= [$(mag)norminette$(d)]
+_norm_success 	= $(grn)=== ok:$(d)
+_norm_info 		= $(blu)file no:$(d)
+_norm_err 		= $(red)=== ko:$(d)
+_sep 			= =====================
+
+#==============================================================================#
+#                                    paths                                     #
+#==============================================================================#
+src_path		= src
+build_path		= .build
+temp_path		= .temp
+
+src				= $(src_path)/AMateria.cpp
+src				+= $(src_path)/Character.cpp
+src				+= $(src_path)/Cure.cpp
+src				+= $(src_path)/Ice.cpp
+src				+= $(src_path)/MateriaSource.cpp
+src				+= main.cpp
+
+objs			= $(src:$(src_path)/%.cpp=$(build_path)/%.o)
+
+#==============================================================================#
+#                              compiler & flags                                #
+#==============================================================================#
+cxx			= c++
+cxxflags	= -Wall -Werror -Wextra -std=c++98
+dflags 		= -g
+
+
+#==============================================================================#
+#                                  rules                                       #
+#==============================================================================#
+all: $(name)
+
+$(build_path):
+	$(mkdir_p) $(build_path)
+
+$(name): $(objs)
+	@echo "[$(yel)compiling Materia$(d)]"
+	$(cxx) $(cxxflags) $(dflags) $(objs) -o $(name)
+	@echo "[$(_success) compiling $(mag)Materia!$(d) $(yel)🖔$(d)]"
+
+$(build_path)/%.o: $(src_path)/%.cpp
+	@mkdir -p .build
+	@echo -n "$(mag)█$(d)"
+	$(cxx) $(cxxflags) $(dflags) -c $< -o $@
+
+-include $(build_path)/*.d
+
+clean:
+	@echo "* $(yel)removing $(mag)$(name)$(d) and deps $(yel)object files$(d)"
+	rm -rf $(build_path)
+	@echo "* $(yel)removing $(cya)$(build_path)$(d) folder & files$(d): $(_success)"
+
+fclean: clean
+	rm -f $(name)
+	@echo "* $(yel)cleaning executable$(d): $(_success)"
+
+re: fclean all
+
+.phony: all clean fclean re
+
+#==============================================================================#
+#                                  utils                                       #
+#==============================================================================#
+b  		= $(shell tput bold)
+bla		= $(shell tput setaf 0)
+red		= $(shell tput setaf 1)
+grn		= $(shell tput setaf 2)
+yel		= $(shell tput setaf 3)
+blu		= $(shell tput setaf 4)
+mag		= $(shell tput setaf 5)
+cya		= $(shell tput setaf 6)
+whi		= $(shell tput setaf 7)
+d 		= $(shell tput sgr0)
